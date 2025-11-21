@@ -1,0 +1,685 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ASO 2026 Physics Challenge: Thermodynamics</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        body {
+            font-family: 'Times New Roman', Times, serif;
+            background-color: #f4f4f9;
+            margin: 0;
+            padding: 0;
+            color: #2c3e50;
+        }
+        .container {
+            width: 85%;
+            max-width: 1000px;
+            margin: 30px auto;
+            background-color: white;
+            padding: 50px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            border-top: 12px solid #2c3e50; /* Navy Blue */
+        }
+        header {
+            text-align: center;
+            margin-bottom: 40px;
+            border-bottom: 3px double #ccc;
+            padding-bottom: 20px;
+        }
+        h1 {
+            color: #2c3e50;
+            font-size: 2.8em;
+            margin-bottom: 5px;
+            letter-spacing: 1px;
+        }
+        .sub-header {
+            font-size: 1.2em;
+            color: #c0392b; /* Dark Red */
+            font-weight: bold;
+            text-transform: uppercase;
+        }
+        .section-header {
+            background-color: #2c3e50;
+            color: white;
+            padding: 10px 20px;
+            margin-top: 40px;
+            border-radius: 5px;
+            font-size: 1.5em;
+        }
+        .student-info {
+            background-color: #ecf0f1;
+            padding: 25px;
+            border-radius: 8px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 40px;
+            border: 1px solid #bdc3c7;
+        }
+        .student-info input {
+            padding: 12px;
+            font-family: 'Times New Roman', Times, serif;
+            font-size: 1.1em;
+            border: 1px solid #95a5a6;
+            border-radius: 4px;
+            width: 300px;
+        }
+        .question-card {
+            background-color: #fff;
+            border: 1px solid #ecf0f1;
+            padding: 25px;
+            margin-bottom: 25px;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+            transition: all 0.3s ease;
+        }
+        .question-card:hover {
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            border-left: 5px solid #e67e22; /* Pumpkin Orange */
+        }
+        .q-title {
+            font-weight: bold;
+            font-size: 1.15em;
+            margin-bottom: 15px;
+            color: #34495e;
+        }
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 15px 0;
+            font-size: 0.95em;
+        }
+        .data-table th, .data-table td {
+            border: 1px solid #ddd;
+            padding: 8px;
+            text-align: center;
+        }
+        .data-table th {
+            background-color: #34495e;
+            color: white;
+        }
+        .data-table tr:nth-child(even) {background-color: #f2f2f2;}
+
+        .chart-wrapper {
+            position: relative;
+            height: 300px;
+            width: 100%;
+            margin: 20px 0;
+        }
+        
+        input.answer-box {
+            width: 100%;
+            padding: 12px;
+            margin-top: 10px;
+            border: 2px solid #dfe6e9;
+            border-radius: 5px;
+            font-size: 1em;
+            font-family: 'Times New Roman', Times, serif;
+        }
+        input.answer-box:focus {
+            border-color: #3498db;
+            outline: none;
+        }
+
+        .btn-container {
+            text-align: center;
+            margin-top: 50px;
+            padding-top: 20px;
+            border-top: 2px solid #eee;
+        }
+        button {
+            padding: 15px 40px;
+            font-size: 1.1em;
+            cursor: pointer;
+            border: none;
+            border-radius: 5px;
+            margin: 0 10px;
+            font-family: 'Times New Roman', Times, serif;
+            font-weight: bold;
+            transition: background 0.3s;
+        }
+        .submit-btn { background-color: #27ae60; color: white; }
+        .submit-btn:hover { background-color: #2ecc71; }
+        .dl-btn { background-color: #2980b9; color: white; display: none; }
+        .dl-btn:hover { background-color: #3498db; }
+
+        .feedback {
+            display: none;
+            margin-top: 10px;
+            font-weight: bold;
+        }
+        .correct-text { color: #27ae60; }
+        .wrong-text { color: #c0392b; }
+        .explanation {
+            font-style: italic;
+            color: #7f8c8d;
+            margin-top: 5px;
+            display: none; /* Shown after submit */
+            background: #f8f9fa;
+            padding: 10px;
+            border-left: 3px solid #95a5a6;
+        }
+
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <div class="sub-header">Asian Science Olympiad (ASO) Selection - Year 2026</div>
+        <h1>Physics: Advanced Thermodynamics</h1>
+        <p>Grade 7-8 Division | Duration: 90 Minutes | Max Marks: 100</p>
+        <p><i>"Precision in data analysis is the heartbeat of modern physics."</i></p>
+    </header>
+
+    <div class="student-info">
+        <div>
+            <label>Candidate Name:</label><br>
+            <input type="text" id="studentName" placeholder="Full Name">
+        </div>
+        <div>
+            <label>Candidate Number:</label><br>
+            <input type="text" id="studentNumber" placeholder="e.g., ASO-2026-XXX">
+        </div>
+    </div>
+
+    <!-- SECTION A -->
+    <div class="section-header">Section A: Tabular Data Analysis (50 Marks)</div>
+    <p><i>Instructions: Analyze the datasets below. Apply formulas (Q = mcΔt, Q = mL, Power P = E/t) to solve. Enter numerical values only (e.g., 4500).</i></p>
+    <div id="tabular-container"></div>
+
+    <!-- SECTION B -->
+    <div class="section-header">Section B: Graphical Analysis (50 Marks)</div>
+    <p><i>Instructions: Interpret the graphs generated below. Assume standard atmospheric pressure unless stated otherwise.</i></p>
+    <div id="graphical-container"></div>
+
+    <div class="btn-container">
+        <button class="submit-btn" onclick="submitExam()">Final Submission & Auto-Grade</button>
+        <br><br>
+        <button class="dl-btn" id="btn-dl-ans" onclick="downloadDoc('answer')">Download Answer Sheet (.doc)</button>
+        <button class="dl-btn" id="btn-dl-rep" onclick="downloadDoc('report')">Download Detailed Report (.doc)</button>
+    </div>
+
+    <div id="final-score" style="text-align:center; margin-top:30px; font-size:2em; font-weight:bold; color:#2c3e50;"></div>
+
+</div>
+
+<script>
+    // ---------------------------------------------------------
+    // DATASETS & QUESTIONS
+    // ---------------------------------------------------------
+
+    const tabularQuestions = [
+        {
+            title: "Dataset 1: Specific Heat Capacity Investigation",
+            table: `
+                <tr><th>Material</th><th>Mass (kg)</th><th>Initial T (°C)</th><th>Final T (°C)</th><th>Energy Added (J)</th></tr>
+                <tr><td>Sample A</td><td>2.0</td><td>20</td><td>30</td><td>18,000</td></tr>
+                <tr><td>Sample B</td><td>1.5</td><td>25</td><td>45</td><td>12,000</td></tr>
+                <tr><td>Sample C</td><td>0.5</td><td>20</td><td>70</td><td>???</td></tr>
+            `,
+            q: "1. Calculate the Specific Heat Capacity (c) of Sample A in J/kg·°C.",
+            answer: 900,
+            tolerance: 5,
+            exp: "c = Q / (mΔt) = 18000 / (2 * 10) = 900 J/kg·°C."
+        },
+        {
+            title: "Dataset 1 (Continued)",
+            table: "(Refer to Table above)",
+            q: "2. Which material has the lowest Specific Heat Capacity?",
+            answer: "Sample B",
+            answerType: "text",
+            exp: "c_A=900. c_B = 12000/(1.5*20) = 400. c_B is lower."
+        },
+        {
+            title: "Dataset 2: The Mixing Experiment",
+            table: `
+                <tr><th>Substance</th><th>Mass (kg)</th><th>Temp (°C)</th><th>Specific Heat (J/kg·°C)</th></tr>
+                <tr><td>Liquid X</td><td>0.5</td><td>80</td><td>4,000</td></tr>
+                <tr><td>Liquid Y</td><td>0.5</td><td>20</td><td>4,000</td></tr>
+            `,
+            q: "3. Liquid X and Y are mixed in an insulated container. What is the final equilibrium temperature (°C)?",
+            answer: 50,
+            tolerance: 1,
+            exp: "Since mass and c are equal, T_final = (80+20)/2 = 50°C."
+        },
+        {
+            title: "Dataset 2 (Advanced Mixing)",
+            table: `
+                <tr><th>Substance</th><th>Mass (kg)</th><th>Temp (°C)</th><th>Specific Heat (J/kg·°C)</th></tr>
+                <tr><td>Metal Z</td><td>2.0</td><td>100</td><td>500</td></tr>
+                <tr><td>Water</td><td>1.0</td><td>20</td><td>4,000</td></tr>
+            `,
+            q: "4. Metal Z is dropped into the Water. Assume no heat loss. Calculate final equilibrium temp (°C).",
+            answer: 36,
+            tolerance: 2,
+            exp: "Heat Lost = Heat Gained. 2*500*(100-T) = 1*4000*(T-20). 1000(100-T) = 4000(T-20). 100-T = 4T-80. 5T=180, T=36."
+        },
+        {
+            title: "Dataset 3: Phase Change Energies",
+            table: `
+                <tr><th>Substance</th><th>Melting Pt (°C)</th><th>Boiling Pt (°C)</th><th>L_fusion (J/kg)</th><th>L_vapor (J/kg)</th></tr>
+                <tr><td>Oxygen</td><td>-218</td><td>-183</td><td>13,900</td><td>213,000</td></tr>
+                <tr><td>Lead</td><td>327</td><td>1749</td><td>23,000</td><td>871,000</td></tr>
+            `,
+            q: "5. How much energy is required to melt 5 kg of Lead at its melting point?",
+            answer: 115000,
+            tolerance: 100,
+            exp: "Q = mL = 5 * 23,000 = 115,000 J."
+        },
+        {
+            title: "Dataset 3 (Analysis)",
+            table: "(Refer to Phase Change Table)",
+            q: "6. For Oxygen, how many times greater is the energy required to boil 1kg vs melt 1kg? (Round to nearest whole number)",
+            answer: 15,
+            tolerance: 1,
+            exp: "Ratio = 213,000 / 13,900 ≈ 15.3. Nearest whole number: 15."
+        },
+        {
+            title: "Dataset 4: Heater Performance",
+            table: `
+                <tr><th>Time (s)</th><th>0</th><th>60</th><th>120</th><th>180</th></tr>
+                <tr><th>Temp (°C)</th><th>20</th><th>40</th><th>60</th><th>80</th></tr>
+            `,
+            q: "7. A 2kg liquid is heated. If the liquid has c = 1000 J/kg·°C, calculate the Power (W) of the heater.",
+            answer: 666, // approx 666.6
+            tolerance: 10,
+            exp: "In 60s, temp rises 20°C. Energy = 2*1000*20 = 40,000J. Power = 40,000/60 ≈ 667 W."
+        },
+        {
+            title: "Dataset 5: Efficiency",
+            table: `
+                <tr><th>Heater Input Energy</th><th>Mass Water</th><th>Temp Rise</th><th>Ideal Energy Needed</th></tr>
+                <tr><td>100,000 J</td><td>1.0 kg</td><td>20 °C</td><td>84,000 J</td></tr>
+            `,
+            q: "8. Calculate the % efficiency of this heating system. (Use c_water = 4200).",
+            answer: 84,
+            tolerance: 1,
+            exp: "Useful Energy = 1*4200*20 = 84,000. Efficiency = (84000/100000)*100 = 84%."
+        },
+        {
+            title: "Dataset 6: Cost Analysis",
+            table: `
+                <tr><th>Fuel</th><th>Energy Density (J/kg)</th><th>Cost ($/kg)</th></tr>
+                <tr><td>Coal</td><td>24,000,000</td><td>0.50</td></tr>
+                <tr><td>Wood</td><td>16,000,000</td><td>0.20</td></tr>
+            `,
+            q: "9. Which fuel provides more energy per dollar?",
+            answer: "Wood",
+            answerType: "text",
+            exp: "Coal: 24M/0.5 = 48M J/$. Wood: 16M/0.2 = 80M J/$. Wood wins."
+        },
+        {
+            title: "Dataset 7: Rate of Cooling",
+            table: `
+                <tr><th>Time (min)</th><th>0</th><th>5</th><th>10</th><th>15</th></tr>
+                <tr><th>Temp (°C)</th><th>90</th><th>70</th><th>55</th><th>45</th></tr>
+            `,
+            q: "10. Calculate the average rate of cooling (°C/min) in the first 5 minutes.",
+            answer: 4,
+            tolerance: 0.5,
+            exp: "Rate = (90-70)/5 = 20/5 = 4 °C/min."
+        }
+    ];
+
+    const graphQuestions = [
+        {
+            id: "g1",
+            title: "Graph A: The Heating Curve of 'Substance Z'",
+            type: "line",
+            labels: [0, 2, 4, 8, 12, 16],
+            data: [20, 40, 60, 60, 90, 120],
+            yLabel: "Temperature (°C)",
+            xLabel: "Time (minutes)",
+            q: "11. Identify the Melting Point (°C) of Substance Z.",
+            answer: 60,
+            tolerance: 2,
+            exp: "The plateau (flat line) occurs at 60°C."
+        },
+        {
+            id: "g2",
+            title: "Graph A (Analysis)",
+            type: "line",
+            labels: [0, 2, 4, 8, 12, 16], // Reusing data logic visually
+            data: [20, 40, 60, 60, 90, 120],
+            yLabel: "Temperature (°C)",
+            xLabel: "Time (minutes)",
+            q: "12. The heater power is constant. Comparing the solid phase (0-4 min) and liquid phase (8-16 min), which phase has a higher Specific Heat Capacity?",
+            answer: "Liquid",
+            answerType: "text", // RENAMED from 'type' to avoid collision
+            exp: "Solid slope: (60-20)/4 = 10 deg/min. Liquid slope: (120-60)/8 = 7.5 deg/min. Lower slope means higher capacity (harder to heat)."
+        },
+        {
+            id: "g3",
+            title: "Graph B: Comparison",
+            type: "line",
+            labels: [0, 5, 10],
+            datasets: [
+                { label: "Liquid A", data: [20, 40, 60], borderColor: 'blue' },
+                { label: "Liquid B", data: [20, 30, 40], borderColor: 'red' }
+            ],
+            yLabel: "Temperature (°C)",
+            xLabel: "Energy Added (kJ)",
+            q: "13. Both liquids have 1kg mass. Which liquid has the HIGHER specific heat capacity?",
+            answer: "Liquid B",
+            answerType: "text", // RENAMED from 'type' to avoid collision
+            exp: "Liquid B has a shallower slope, meaning it takes more energy to raise its temperature."
+        },
+        {
+            id: "g4",
+            title: "Graph C: Calculating Latent Heat",
+            type: "line",
+            labels: [0, 5, 15, 20], // Time
+            data: [0, 0, 0, 50], // Temp (Start at melting pt)
+            yLabel: "Temp (°C)",
+            xLabel: "Time (min)",
+            desc: "Heater Power P = 100 Watts. Mass = 0.1 kg.",
+            q: "14. The graph shows a substance melting from t=0 to t=15 min. Calculate Specific Latent Heat of Fusion (J/kg).",
+            answer: 900000,
+            tolerance: 5000,
+            exp: "Energy = Power * time. Time = 15 min = 900s. E = 100*900 = 90,000J. L = Q/m = 90,000/0.1 = 900,000 J/kg."
+        },
+        {
+            id: "g5",
+            title: "Graph D: Cooling Curve",
+            type: "line",
+            labels: [0, 2, 4, 6, 8, 10],
+            data: [100, 80, 80, 80, 50, 20],
+            yLabel: "Temp (°C)",
+            xLabel: "Time (min)",
+            q: "15. What is the Freezing Point (°C) of this substance?",
+            answer: 80,
+            tolerance: 2,
+            exp: "The plateau during cooling represents the freezing point (80°C)."
+        },
+        {
+            id: "g6",
+            title: "Graph D (Supercooling)",
+            type: "line",
+            labels: [0, 2, 3, 4, 6, 8],
+            data: [90, 75, 70, 75, 75, 50],
+            yLabel: "Temp (°C)",
+            xLabel: "Time (min)",
+            q: "16. Notice the dip at t=3 before it stabilizes. What is the stable Freezing Point (°C)?",
+            answer: 75,
+            tolerance: 1,
+            exp: "The temperature stabilizes at 75°C after the supercooling dip."
+        },
+        {
+            id: "g7",
+            title: "Graph E: Power Output",
+            type: "bar",
+            labels: ['Heater A', 'Heater B', 'Heater C'],
+            data: [500, 1500, 1000],
+            yLabel: "Power (Watts)",
+            xLabel: "Heater Model",
+            q: "17. How long (seconds) will Heater B take to provide 30,000 J?",
+            answer: 20,
+            tolerance: 1,
+            exp: "t = E/P = 30,000 / 1500 = 20 seconds."
+        },
+        {
+            id: "g8",
+            title: "Graph F: Energy vs Temperature",
+            type: "line",
+            labels: [0, 10, 20, 30], // Temp
+            data: [0, 4200, 8400, 12600], // Energy
+            yLabel: "Energy Added (J)",
+            xLabel: "Temp Rise (°C)",
+            desc: "Mass = 0.1 kg.",
+            q: "18. Calculate the slope (J/°C) and determine the Specific Heat Capacity (c). Enter value of c.",
+            answer: 4200,
+            tolerance: 10,
+            exp: "Slope = 4200/10 = 420 J/°C. Heat Capacity C = mc. So c = Slope/m = 420/0.1 = 4200."
+        },
+        {
+            id: "g9",
+            title: "Graph G: Phase Diagram (Pressure vs Temp)",
+            type: "scatter", // Simulating line
+            labels: [0, 100], 
+            datasets: [{label: "Boiling Line", data: [{x:0,y:0.006},{x:100,y:1}], showLine:true}],
+            yLabel: "Pressure (atm)",
+            xLabel: "Temp (°C)",
+            q: "19. At 1 atm pressure (y=1), at what temperature does water boil according to this line?",
+            answer: 100,
+            tolerance: 2,
+            exp: "At y=1 atm, the x-value is 100°C."
+        },
+        {
+            id: "g10",
+            title: "Graph H: Thermal Expansion",
+            type: "line",
+            labels: [0, 50, 100],
+            data: [1.000, 1.001, 1.002],
+            yLabel: "Length (m)",
+            xLabel: "Temp (°C)",
+            q: "20. If length increases linearly, what is the length at 75°C?",
+            answer: 1.0015,
+            tolerance: 0.0005,
+            exp: "Interpolate between 50 (1.001) and 100 (1.002). Midpoint is 1.0015."
+        }
+    ];
+
+    // ---------------------------------------------------------
+    // RENDERING
+    // ---------------------------------------------------------
+
+    function init() {
+        // Render Tabular
+        const tabContainer = document.getElementById('tabular-container');
+        tabularQuestions.forEach((item, index) => {
+            const div = document.createElement('div');
+            div.className = 'question-card';
+            div.innerHTML = `
+                <div class="q-title">${item.title}</div>
+                <table class="data-table">${item.table}</table>
+                <div class="q-text">${item.q}</div>
+                <input type="text" class="answer-box" id="tab-ans-${index}" placeholder="Your Answer...">
+                <div class="feedback" id="tab-feed-${index}"></div>
+                <div class="explanation" id="tab-exp-${index}">Explanation: ${item.exp}</div>
+            `;
+            tabContainer.appendChild(div);
+        });
+
+        // Render Graphical
+        const graphContainer = document.getElementById('graphical-container');
+        graphQuestions.forEach((item, index) => {
+            const div = document.createElement('div');
+            div.className = 'question-card';
+            
+            // Check if it's a multi-dataset graph or simple
+            let canvasHtml = `<canvas id="canvas-${index}"></canvas>`;
+            
+            div.innerHTML = `
+                <div class="q-title">${item.title}</div>
+                ${item.desc ? `<p style="font-style:italic; color:#555;">${item.desc}</p>` : ''}
+                <div class="chart-wrapper">${canvasHtml}</div>
+                <div class="q-text">${item.q}</div>
+                <input type="text" class="answer-box" id="graph-ans-${index}" placeholder="Your Answer...">
+                <div class="feedback" id="graph-feed-${index}"></div>
+                <div class="explanation" id="graph-exp-${index}">Explanation: ${item.exp}</div>
+            `;
+            graphContainer.appendChild(div);
+        });
+
+        // Initialize Charts after DOM placement
+        setTimeout(() => {
+            graphQuestions.forEach((item, index) => {
+                const ctx = document.getElementById(`canvas-${index}`).getContext('2d');
+                
+                let chartData = {};
+                if(item.datasets) {
+                    chartData = { labels: item.labels, datasets: item.datasets };
+                } else {
+                    chartData = {
+                        labels: item.labels,
+                        datasets: [{
+                            label: 'Data Set',
+                            data: item.data,
+                            borderColor: '#e74c3c',
+                            backgroundColor: 'rgba(231, 76, 60, 0.2)',
+                            borderWidth: 3,
+                            tension: 0.1,
+                            fill: true
+                        }]
+                    };
+                }
+
+                new Chart(ctx, {
+                    type: item.type,
+                    data: chartData,
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        scales: {
+                            y: { 
+                                title: { display: true, text: item.yLabel },
+                                beginAtZero: false 
+                            },
+                            x: { 
+                                title: { display: true, text: item.xLabel } 
+                            }
+                        }
+                    }
+                });
+            });
+        }, 100);
+    }
+
+    // ---------------------------------------------------------
+    // LOGIC
+    // ---------------------------------------------------------
+
+    function cleanInput(str) {
+        if (!str) return "";
+        // Remove units like J, kg, C, space, commas
+        return str.toString().replace(/[^0-9.-]/g, '');
+    }
+
+    function checkAnswer(userRaw, correct, tolerance, type) {
+        if (type === 'text') {
+            // Simple fuzzy match
+            return userRaw.toLowerCase().includes(correct.toLowerCase());
+        } else {
+            // Numeric check
+            const userVal = parseFloat(cleanInput(userRaw));
+            if (isNaN(userVal)) return false;
+            return Math.abs(userVal - correct) <= tolerance;
+        }
+    }
+
+    function submitExam() {
+        const name = document.getElementById('studentName').value;
+        if (!name) { alert("Please enter your Name."); return; }
+
+        let score = 0;
+        let totalQ = tabularQuestions.length + graphQuestions.length;
+        
+        // Grade Tabular
+        tabularQuestions.forEach((item, index) => {
+            const input = document.getElementById(`tab-ans-${index}`);
+            const feed = document.getElementById(`tab-feed-${index}`);
+            const exp = document.getElementById(`tab-exp-${index}`);
+            
+            // Use answerType if defined, otherwise undefined (which defaults to numeric check)
+            const isCorrect = checkAnswer(input.value, item.answer, item.tolerance, item.answerType);
+            
+            if (isCorrect) {
+                score += 5;
+                feed.innerHTML = "Correct!";
+                feed.className = "feedback correct-text";
+            } else {
+                feed.innerHTML = `Incorrect. Correct Answer: ${item.answer}`;
+                feed.className = "feedback wrong-text";
+            }
+            feed.style.display = "block";
+            exp.style.display = "block";
+        });
+
+        // Grade Graphical
+        graphQuestions.forEach((item, index) => {
+            const input = document.getElementById(`graph-ans-${index}`);
+            const feed = document.getElementById(`graph-feed-${index}`);
+            const exp = document.getElementById(`graph-exp-${index}`);
+            
+            // Use answerType if defined
+            const isCorrect = checkAnswer(input.value, item.answer, item.tolerance, item.answerType);
+            
+            if (isCorrect) {
+                score += 5;
+                feed.innerHTML = "Correct!";
+                feed.className = "feedback correct-text";
+            } else {
+                feed.innerHTML = `Incorrect. Correct Answer: ${item.answer}`;
+                feed.className = "feedback wrong-text";
+            }
+            feed.style.display = "block";
+            exp.style.display = "block";
+        });
+
+        document.getElementById('final-score').innerHTML = `Total Score: ${score} / 100`;
+        
+        // Show Download Buttons
+        document.getElementById('btn-dl-ans').style.display = 'inline-block';
+        document.getElementById('btn-dl-rep').style.display = 'inline-block';
+        
+        window.scrollTo(0, document.body.scrollHeight);
+    }
+
+    // ---------------------------------------------------------
+    // DOWNLOAD
+    // ---------------------------------------------------------
+
+    function downloadDoc(type) {
+        const name = document.getElementById('studentName').value;
+        let content = `<h1 style="color:navy">ASO 2026 Physics: ${type === 'answer' ? 'Answer Sheet' : 'Grading Report'}</h1>`;
+        content += `<h3>Student: ${name}</h3><hr>`;
+
+        const appendSection = (title, data, prefix) => {
+            content += `<h2 style="background:#eee; padding:5px">${title}</h2>`;
+            data.forEach((item, index) => {
+                const inputId = `${prefix}-ans-${index}`;
+                const userVal = document.getElementById(inputId).value;
+                
+                // For graphs, we describe them in text since canvas won't export
+                let desc = item.title;
+                if(prefix === 'graph') {
+                   desc += ` (Graph: ${item.yLabel} vs ${item.xLabel})`; 
+                }
+
+                content += `<p><b>Q${index+1}:</b> ${item.q} <br> <i>Context: ${desc}</i></p>`;
+                content += `<p><b>Student Answer:</b> ${userVal}</p>`;
+                
+                if (type === 'report') {
+                    content += `<p style="color:green"><b>Correct Answer:</b> ${item.answer}</p>`;
+                    content += `<p style="color:gray"><i>Explanation: ${item.exp}</i></p>`;
+                }
+                content += `<hr style="border-top:1px dashed #ccc">`;
+            });
+        };
+
+        appendSection("Section A: Tabular Analysis", tabularQuestions, "tab");
+        appendSection("Section B: Graphical Analysis", graphQuestions, "graph");
+
+        const header = "<html xmlns:o='urn:schemas-microsoft-com:office:office' xmlns:w='urn:schemas-microsoft-com:office:word' xmlns='http://www.w3.org/TR/REC-html40'><head><meta charset='utf-8'><title>Export</title></head><body>";
+        const footer = "</body></html>";
+        const sourceHTML = header + content + footer;
+
+        const source = 'data:application/vnd.ms-word;charset=utf-8,' + encodeURIComponent(sourceHTML);
+        const fileDownload = document.createElement("a");
+        document.body.appendChild(fileDownload);
+        fileDownload.href = source;
+        fileDownload.download = `ASO_2026_${type}_${name}.doc`;
+        fileDownload.click();
+        document.body.removeChild(fileDownload);
+    }
+
+    // Init charts on load
+    window.onload = init;
+
+</script>
+
+</body>
+</html>
